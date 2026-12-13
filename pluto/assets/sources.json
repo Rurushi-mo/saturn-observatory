@@ -1,0 +1,142 @@
+{
+  "models": [
+    {
+      "id": "pluto",
+      "page": "https://science.nasa.gov/resource/pluto-3d-model/",
+      "url": "https://assets.science.nasa.gov/content/dam/science/psd/solar/2023/09/p/l/Pluto_1_2374.glb",
+      "credit": "NASA Visualization Technology Applications and Development (VTAD)",
+      "sha256": "9915e6874ff7e7cd64faf8ef016ea16de6c8058417c42909efa099a88f2dd25b",
+      "packedSha256": "c853c68218fc1ea27120c03240ebea5a1203e34d914394b36e36f0821d559495",
+      "bytes": 1712500,
+      "retrieved": "2026-10-12"
+    },
+    {
+      "id": "charon",
+      "page": "https://science.nasa.gov/resource/charon-3d-model/",
+      "url": "https://science.nasa.gov/wp-content/uploads/2023/09/Charon_1_2.glb",
+      "credit": "NASA Visualization Technology Applications and Development (VTAD)",
+      "sha256": "3677525ff10e15f3d9cd0f0152801ed27ac3c277f8aad15056fe01cba20b2dbe",
+      "packedSha256": "19adf050262d0405ade5262803004100265f8097435dd6402899d520244c11b7",
+      "bytes": 182308,
+      "retrieved": "2026-10-12"
+    },
+    {
+      "id": "newhorizons",
+      "page": "https://science.nasa.gov/resource/new-horizons-3d-model/",
+      "url": "https://assets.science.nasa.gov/content/dam/science/psd/solar/2023/09/n/New_Horizons.glb",
+      "credit": "NASA Visualization Technology Applications and Development (VTAD)",
+      "sha256": "cf152d8cea17c4a83711041cb0d29ca1d980bfafa084ada2656569ea92cdd73f",
+      "packedSha256": "32d14dcbdc6351a577303af898f25296cbab9d7120e2f996039875052cdbb0a2",
+      "bytes": 861636,
+      "retrieved": "2026-10-12"
+    }
+  ],
+  "epoch": "2015-07-14T11:49:00Z",
+  "frame": "ICRF equatorial, Pluto system barycenter",
+  "ephemeris": {
+    "pluto": {
+      "position": [
+        1565.337869434996,
+        1413.984464488516,
+        -308.2666657991833
+      ],
+      "velocity": [
+        -0.0008009638514124793,
+        -0.004317772391024917,
+        -0.0238644472082381
+      ],
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27999%27&CENTER=%27500%409%27&EPHEM_TYPE=%27VECTORS%27&TLIST=%272457217.992361111%27&TLIST_TYPE=%27JD%27&TIME_TYPE=%27UT%27&REF_PLANE=%27FRAME%27&REF_SYSTEM=%27ICRF%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&CSV_FORMAT=%27YES%27&VEC_CORR=%27NONE%27"
+    },
+    "charon": {
+      "position": [
+        -12825.26201002314,
+        -11585.31978701478,
+        2524.762427671374
+      ],
+      "velocity": [
+        0.006561220003173698,
+        0.03537589367858422,
+        0.1955307957499297
+      ],
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27901%27&CENTER=%27500%409%27&EPHEM_TYPE=%27VECTORS%27&TLIST=%272457217.992361111%27&TLIST_TYPE=%27JD%27&TIME_TYPE=%27UT%27&REF_PLANE=%27FRAME%27&REF_SYSTEM=%27ICRF%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&CSV_FORMAT=%27YES%27&VEC_CORR=%27NONE%27"
+    },
+    "nix": {
+      "position": [
+        35599.6545096694,
+        33086.61140913724,
+        -704.6494786118728
+      ],
+      "velocity": [
+        0.009080125987386306,
+        -0.012757245442378,
+        -0.1414564866366519
+      ],
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27902%27&CENTER=%27500%409%27&EPHEM_TYPE=%27VECTORS%27&TLIST=%272457217.992361111%27&TLIST_TYPE=%27JD%27&TIME_TYPE=%27UT%27&REF_PLANE=%27FRAME%27&REF_SYSTEM=%27ICRF%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&CSV_FORMAT=%27YES%27&VEC_CORR=%27NONE%27"
+    },
+    "hydra": {
+      "position": [
+        -32027.13874986839,
+        -22271.40370710673,
+        51846.61299627636
+      ],
+      "velocity": [
+        0.06592979161731909,
+        0.07326009018944073,
+        0.07343991185592291
+      ],
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27903%27&CENTER=%27500%409%27&EPHEM_TYPE=%27VECTORS%27&TLIST=%272457217.992361111%27&TLIST_TYPE=%27JD%27&TIME_TYPE=%27UT%27&REF_PLANE=%27FRAME%27&REF_SYSTEM=%27ICRF%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&CSV_FORMAT=%27YES%27&VEC_CORR=%27NONE%27"
+    },
+    "kerberos": {
+      "position": [
+        -36484.13582287559,
+        -29179.30548582481,
+        33805.90365721045
+      ],
+      "velocity": [
+        0.04721874913471361,
+        0.06104474361239568,
+        0.1052998875758297
+      ],
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27904%27&CENTER=%27500%409%27&EPHEM_TYPE=%27VECTORS%27&TLIST=%272457217.992361111%27&TLIST_TYPE=%27JD%27&TIME_TYPE=%27UT%27&REF_PLANE=%27FRAME%27&REF_SYSTEM=%27ICRF%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&CSV_FORMAT=%27YES%27&VEC_CORR=%27NONE%27"
+    },
+    "styx": {
+      "position": [
+        -23400.74424644373,
+        -25466.32820146807,
+        -24636.57149128255
+      ],
+      "velocity": [
+        -0.07258601882806949,
+        -0.0488874875093039,
+        0.1254974624283015
+      ],
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27905%27&CENTER=%27500%409%27&EPHEM_TYPE=%27VECTORS%27&TLIST=%272457217.992361111%27&TLIST_TYPE=%27JD%27&TIME_TYPE=%27UT%27&REF_PLANE=%27FRAME%27&REF_SYSTEM=%27ICRF%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&CSV_FORMAT=%27YES%27&VEC_CORR=%27NONE%27"
+    },
+    "newhorizons": {
+      "position": [
+        13774.37273683612,
+        2682.719901888887,
+        -6354.055713052953
+      ],
+      "velocity": [
+        0.155221308378653,
+        -13.34070071954982,
+        -3.48267297724876
+      ],
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27-98%27&CENTER=%27500%409%27&EPHEM_TYPE=%27VECTORS%27&TLIST=%272457217.992361111%27&TLIST_TYPE=%27JD%27&TIME_TYPE=%27UT%27&REF_PLANE=%27FRAME%27&REF_SYSTEM=%27ICRF%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&CSV_FORMAT=%27YES%27&VEC_CORR=%27NONE%27"
+    },
+    "sun": {
+      "position": [
+        -1197204490.632021,
+        4443941417.348518,
+        1747667489.193073
+      ],
+      "velocity": [
+        -5.376951094869606,
+        -0.8103562278983789,
+        1.369467521509151
+      ],
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%2710%27&CENTER=%27500%409%27&EPHEM_TYPE=%27VECTORS%27&TLIST=%272457217.992361111%27&TLIST_TYPE=%27JD%27&TIME_TYPE=%27UT%27&REF_PLANE=%27FRAME%27&REF_SYSTEM=%27ICRF%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&CSV_FORMAT=%27YES%27&VEC_CORR=%27NONE%27"
+    }
+  }
+}

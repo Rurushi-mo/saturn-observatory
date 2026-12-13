@@ -6,12 +6,19 @@
 | --- | --- | --- |
 | [土星](https://rurushi-mo.github.io/saturn-observatory/saturn/) | 星环、19 颗卫星与卡西尼探测器 | [saturn](saturn/) |
 | [史瓦西黑洞](https://rurushi-mo.github.io/saturn-observatory/black-hole/) | 旋转气体、引力透镜与光子轨迹 | [black-hole](black-hole/) |
+| [冥王星](https://rurushi-mo.github.io/saturn-observatory/pluto/) | 冥王星与卡戎、四颗小卫星和新视野号 | [pluto](pluto/) |
+| [海王星](https://rurushi-mo.github.io/saturn-observatory/neptune/) | 暗环与环弧、九颗卫星和旅行者 2 号 | [neptune](neptune/) |
 
 [原土星网址](https://rurushi-mo.github.io/saturn-observatory/)继续直达土星。分享时复制上表第一列的链接即可。
 
 ## 史瓦西黑洞
 
 拖动环视，滚轮或双指缩放，点按画面查看光路。在“观测设置”中选择“轨道光团”，可以观察同一团物质的多个像。气体和星空按示例参数生成，光线在无自旋黑洞的时空中传播。
+
+## 冥王星与海王星
+
+- **冥王星 1.0.1** 采用性能修正版。切换到双星视角，可以同时观察冥王星和卡戎。位置参考 2015 年 7 月 14 日的星历快照。[数据与署名](pluto/THIRD_PARTY_NOTICES.md) · [许可](pluto/LICENSE)
+- **海王星 1.0.0** 提供自然色近似与旅行者增强影像两种色彩。切换到海卫一，可以观察暗色喷流。场景参考 1989 年旅行者 2 号飞掠时期。[数据与署名](neptune/THIRD_PARTY_NOTICES.md) · [许可](neptune/LICENSE)
 
 ## 土星观测站 · Saturn Observatory
 

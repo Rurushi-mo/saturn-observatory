@@ -1,0 +1,181 @@
+{
+  "models": [
+    {
+      "id": "neptune",
+      "page": "https://science.nasa.gov/resource/neptune-3d-model/",
+      "url": "https://assets.science.nasa.gov/content/dam/science/psd/solar/2023/09/n/Neptune_1_49528.glb",
+      "credit": "NASA Visualization Technology Applications and Development (VTAD)",
+      "sha256": "2fc3af08d56ed429b9cc56b95d151102aa5807ea958e7cb8806a42e12a699ba8",
+      "packedSha256": "e07b5905f5eae2e646e68019297a601583dcde4fc5ddb17e4090740a80456ae0",
+      "bytes": 203280,
+      "retrieved": "2026-10-17"
+    },
+    {
+      "id": "triton",
+      "page": "https://science.nasa.gov/resource/triton-3d-model/",
+      "url": "https://assets.science.nasa.gov/content/dam/science/psd/solar/2023/09/t/Triton_1_2707.glb",
+      "credit": "NASA Visualization Technology Applications and Development (VTAD)",
+      "sha256": "a25df7ee7fe8679e3da8cca7f1a09ec7241ad5e0c7ad97a39f057b8c1a0043ce",
+      "packedSha256": "d44fda68509877e150c3cc4a43f489c0e9c68ccbc6e8a4f07615ea3de14aff61",
+      "bytes": 1477316,
+      "retrieved": "2026-10-17"
+    },
+    {
+      "id": "voyager",
+      "page": "https://science.nasa.gov/resource/voyager-3d-model/",
+      "url": "https://assets.science.nasa.gov/content/dam/science/psd/solar/2023/09/v/Voyager.glb",
+      "credit": "NASA Visualization Technology Applications and Development (VTAD)",
+      "sha256": "5338241f2e89e9cfe3ebb82f519b4cad64c97e66883cccba6fdda98667aec731",
+      "packedSha256": "d5a4629dc79e82cdb7dd12df80c015f308fb1bbca8539e6a13096e9ba946f2a4",
+      "bytes": 1360364,
+      "retrieved": "2026-10-17"
+    }
+  ],
+  "epoch": "1989-08-25T03:56:36Z",
+  "frame": "ICRF equatorial, Neptune center",
+  "ephemeris": {
+    "sun": {
+      "position": [
+        -897633463.8433038,
+        4091851818.302771,
+        1697163611.80054
+      ],
+      "velocity": [
+        -5.283442037442596,
+        -1.077868539438175,
+        -0.3095681657480991
+      ],
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%2710%27&CENTER=%27500%40899%27&EPHEM_TYPE=%27VECTORS%27&START_TIME=%271989-08-25+03%3A56%3A36%27&STOP_TIME=%271989-08-25+03%3A57%3A36%27&STEP_SIZE=%271+m%27&TIME_TYPE=%27UT%27&REF_PLANE=%27FRAME%27&REF_SYSTEM=%27ICRF%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&CSV_FORMAT=%27YES%27&VEC_CORR=%27NONE%27"
+    },
+    "triton": {
+      "position": [
+        83393.25563000936,
+        -96519.59324375354,
+        -331080.9539807929
+      ],
+      "velocity": [
+        -3.860876531120259,
+        -2.054421136499744,
+        -0.3734446529806875
+      ],
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27801%27&CENTER=%27500%40899%27&EPHEM_TYPE=%27VECTORS%27&START_TIME=%271989-08-25+03%3A56%3A36%27&STOP_TIME=%271989-08-25+03%3A57%3A36%27&STEP_SIZE=%271+m%27&TIME_TYPE=%27UT%27&REF_PLANE=%27FRAME%27&REF_SYSTEM=%27ICRF%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&CSV_FORMAT=%27YES%27&VEC_CORR=%27NONE%27"
+    },
+    "nereid": {
+      "position": [
+        4156496.889321244,
+        1796007.458362954,
+        1193326.524793858
+      ],
+      "velocity": [
+        0.4658561894873757,
+        1.06161488730018,
+        0.5781068199386957
+      ],
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27802%27&CENTER=%27500%40899%27&EPHEM_TYPE=%27VECTORS%27&START_TIME=%271989-08-25+03%3A56%3A36%27&STOP_TIME=%271989-08-25+03%3A57%3A36%27&STEP_SIZE=%271+m%27&TIME_TYPE=%27UT%27&REF_PLANE=%27FRAME%27&REF_SYSTEM=%27ICRF%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&CSV_FORMAT=%27YES%27&VEC_CORR=%27NONE%27"
+    },
+    "naiad": {
+      "position": [
+        28511.17434235685,
+        -15904.93088016615,
+        -35500.1437816267
+      ],
+      "velocity": [
+        8.185076066958818,
+        8.147128224589792,
+        2.921437206733741
+      ],
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27803%27&CENTER=%27500%40899%27&EPHEM_TYPE=%27VECTORS%27&START_TIME=%271989-08-25+03%3A56%3A36%27&STOP_TIME=%271989-08-25+03%3A57%3A36%27&STEP_SIZE=%271+m%27&TIME_TYPE=%27UT%27&REF_PLANE=%27FRAME%27&REF_SYSTEM=%27ICRF%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&CSV_FORMAT=%27YES%27&VEC_CORR=%27NONE%27"
+    },
+    "thalassa": {
+      "position": [
+        33555.83930068405,
+        34291.71375076383,
+        14302.11453535278
+      ],
+      "velocity": [
+        -7.581351220762473,
+        4.129356586812853,
+        7.886788133196566
+      ],
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27804%27&CENTER=%27500%40899%27&EPHEM_TYPE=%27VECTORS%27&START_TIME=%271989-08-25+03%3A56%3A36%27&STOP_TIME=%271989-08-25+03%3A57%3A36%27&STEP_SIZE=%271+m%27&TIME_TYPE=%27UT%27&REF_PLANE=%27FRAME%27&REF_SYSTEM=%27ICRF%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&CSV_FORMAT=%27YES%27&VEC_CORR=%27NONE%27"
+    },
+    "despina": {
+      "position": [
+        11691.93601926001,
+        40327.59409062158,
+        31581.46962248546
+      ],
+      "velocity": [
+        -10.34837684194532,
+        -0.7257214342590808,
+        4.753825060183173
+      ],
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27805%27&CENTER=%27500%40899%27&EPHEM_TYPE=%27VECTORS%27&START_TIME=%271989-08-25+03%3A56%3A36%27&STOP_TIME=%271989-08-25+03%3A57%3A36%27&STEP_SIZE=%271+m%27&TIME_TYPE=%27UT%27&REF_PLANE=%27FRAME%27&REF_SYSTEM=%27ICRF%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&CSV_FORMAT=%27YES%27&VEC_CORR=%27NONE%27"
+    },
+    "galatea": {
+      "position": [
+        -5835.07318867568,
+        -46516.20996092603,
+        -40483.7435333646
+      ],
+      "velocity": [
+        9.76063927219923,
+        1.788564152808836,
+        -3.462991696672185
+      ],
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27806%27&CENTER=%27500%40899%27&EPHEM_TYPE=%27VECTORS%27&START_TIME=%271989-08-25+03%3A56%3A36%27&STOP_TIME=%271989-08-25+03%3A57%3A36%27&STEP_SIZE=%271+m%27&TIME_TYPE=%27UT%27&REF_PLANE=%27FRAME%27&REF_SYSTEM=%27ICRF%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&CSV_FORMAT=%27YES%27&VEC_CORR=%27NONE%27"
+    },
+    "larissa": {
+      "position": [
+        -58160.92229400053,
+        -43671.17355651363,
+        -10440.47500486565
+      ],
+      "velocity": [
+        4.76409618799244,
+        -4.692908871137597,
+        -6.960580711061191
+      ],
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27807%27&CENTER=%27500%40899%27&EPHEM_TYPE=%27VECTORS%27&START_TIME=%271989-08-25+03%3A56%3A36%27&STOP_TIME=%271989-08-25+03%3A57%3A36%27&STEP_SIZE=%271+m%27&TIME_TYPE=%27UT%27&REF_PLANE=%27FRAME%27&REF_SYSTEM=%27ICRF%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&CSV_FORMAT=%27YES%27&VEC_CORR=%27NONE%27"
+    },
+    "proteus": {
+      "position": [
+        -92478.81893661,
+        -70495.28921138428,
+        -17962.50741104953
+      ],
+      "velocity": [
+        3.828360691454389,
+        -3.625684444949048,
+        -5.503974359090971
+      ],
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27808%27&CENTER=%27500%40899%27&EPHEM_TYPE=%27VECTORS%27&START_TIME=%271989-08-25+03%3A56%3A36%27&STOP_TIME=%271989-08-25+03%3A57%3A36%27&STEP_SIZE=%271+m%27&TIME_TYPE=%27UT%27&REF_PLANE=%27FRAME%27&REF_SYSTEM=%27ICRF%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&CSV_FORMAT=%27YES%27&VEC_CORR=%27NONE%27"
+    },
+    "hippocamp": {
+      "position": [
+        75384.44881079686,
+        -28987.20852965852,
+        -67456.74634386922
+      ],
+      "velocity": [
+        4.818942946320504,
+        5.777410619100422,
+        2.899039501235345
+      ],
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27814%27&CENTER=%27500%40899%27&EPHEM_TYPE=%27VECTORS%27&START_TIME=%271989-08-25+03%3A56%3A36%27&STOP_TIME=%271989-08-25+03%3A57%3A36%27&STEP_SIZE=%271+m%27&TIME_TYPE=%27UT%27&REF_PLANE=%27FRAME%27&REF_SYSTEM=%27ICRF%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&CSV_FORMAT=%27YES%27&VEC_CORR=%27NONE%27"
+    },
+    "voyager": {
+      "position": [
+        15982.91614392293,
+        -15890.83550257199,
+        18665.00652653544
+      ],
+      "velocity": [
+        5.994296222066469,
+        -18.41598843728385,
+        -19.27005097309436
+      ],
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27-32%27&CENTER=%27500%40899%27&EPHEM_TYPE=%27VECTORS%27&START_TIME=%271989-08-25+03%3A56%3A36%27&STOP_TIME=%271989-08-25+03%3A57%3A36%27&STEP_SIZE=%271+m%27&TIME_TYPE=%27UT%27&REF_PLANE=%27FRAME%27&REF_SYSTEM=%27ICRF%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&CSV_FORMAT=%27YES%27&VEC_CORR=%27NONE%27"
+    }
+  }
+}
