@@ -6,6 +6,7 @@ const root=path.resolve(import.meta.dirname,'..'),read=p=>fs.readFileSync(path.j
 const manifest=JSON.parse(read('archive/manifest.json'));
 for(const item of manifest.files){const b=read(item.path);assert.equal(b.length,item.bytes);assert.equal(hash(b),item.sha256,item.path);}
 const html=read('index.html').toString('utf8');
+assert.ok(read('saturn/index.html').equals(read('index.html')),'Rebuild both Saturn entry points');
 assert.ok(html.startsWith('<!DOCTYPE html>')||html.toLowerCase().startsWith('<!doctype html>'));
 assert.ok(html.endsWith('</body></html>'));
 assert.deepEqual([...html.matchAll(/data-style="([0-9])"/g)].map(m=>m[1]),['0','1','3']);

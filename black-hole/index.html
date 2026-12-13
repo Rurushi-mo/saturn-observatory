@@ -1,0 +1,1048 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>史瓦西黑洞 · 引力透镜</title>
+<link rel="icon" href="data:,">
+<style>*{box-sizing:border-box}
+:root{color-scheme:dark;--snow:#f3f1ec;--dim:#b9bdc4;--warm:#ffc98f;--hair:#ffffff26;--edge:clamp(20px,3.15vw,55px);--space:clamp(20px,4.2vh,46px)}
+html,body{width:100%;height:100%;overflow:hidden;margin:0;background:#000;color:var(--snow);font:14px/1.55 "Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;user-select:none;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+canvas{position:absolute;inset:0;display:block;width:100%;height:100%;cursor:grab;touch-action:none;outline:none}
+canvas:active{cursor:grabbing}
+svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+button{display:inline-flex;justify-content:center;align-items:center;flex-shrink:0;font:inherit;border:0;color:inherit;background:transparent;height:41px;min-width:41px;border-radius:50%;cursor:pointer;padding:0;transition:background .18s,color .18s,border-color .18s}
+button:disabled{opacity:.42;cursor:default}
+button:hover:not(:disabled){background:#ffffff18;color:white}
+button:active:not(:disabled){background:#ffffff2b}
+:focus-visible{outline:2px solid var(--warm);outline-offset:2px}
+#loader,#status{position:fixed;z-index:4;left:50%;transform:translateX(-50%);pointer-events:none;text-align:center}
+#loader{inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:20px;letter-spacing:.12em;font-size:13px;color:var(--dim);transform:none;background:black;white-space:pre-line}
+#loader svg{width:58px;height:58px;color:var(--snow)}
+#loader.failed{padding:10%;letter-spacing:0;overflow:auto;pointer-events:auto;user-select:text}
+#status{bottom:calc(var(--space) + 57px);padding:8px 20px;color:#efefef;border:1px solid var(--hair);background:#0d0f12de;backdrop-filter:blur(10px);border-radius:20px;font-size:13px;white-space:nowrap}
+#controls{position:absolute;inset:0;pointer-events:none;transition:opacity .3s}
+#controls button,aside{pointer-events:auto}
+.clean #controls,.clean #controls *{pointer-events:none;opacity:0}
+.clean canvas:not(:active){cursor:none}
+.north,.south{position:absolute;display:flex;align-items:center;justify-content:space-between;left:max(var(--edge),env(safe-area-inset-left));right:max(var(--edge),env(safe-area-inset-right));text-shadow:0 1px 7px #000,0 0 20px #000}
+.north button svg,.south button svg{filter:drop-shadow(0 1px 4px #000b)}
+.north{top:max(var(--space),env(safe-area-inset-top))}
+.south{bottom:max(var(--space),env(safe-area-inset-bottom))}
+#info{border-radius:10px;gap:13px;font:500 22px/1.4 "Noto Serif SC","STSong","Songti SC",serif;letter-spacing:.13em;text-shadow:inherit}
+#info:hover{background:transparent;color:var(--warm)}
+.brand{width:43px;height:43px;margin-left:-3px}
+.note{width:16px;height:16px;color:#ffffff9c;margin-left:-6px}
+.tools,.stats{display:flex;align-items:center;gap:8px}
+.tools{margin-right:-7px}
+.stats{gap:19px}
+#play{border:1px solid #ffffff78;background:#05060730;width:44px;height:44px;margin-right:5px}
+#play:hover,#tune:hover,#tune[aria-expanded=true]{background:#ffffff24;border-color:#ffffffbf}
+#play svg{width:23px;height:23px}
+.stats span{color:#d5d6d7;font-size:12px;display:flex;align-items:center;gap:10px;letter-spacing:.06em}
+.stats i{background:#ffffff45;width:1px;height:15px}
+.stats b{font:400 17px/1.4 "Segoe UI",sans-serif;letter-spacing:.006em;font-variant-numeric:tabular-nums;color:#fafafa}
+#tune{border-radius:23px;padding:0 18px;gap:9px;background:#09090945;border:1px solid #ffffff54;text-shadow:inherit;margin:0 7px 0 9px;font-size:13px;letter-spacing:.04em;height:42px}
+#tune svg{width:18px}
+#hint{position:absolute;left:50%;transform:translateX(-50%);font-size:12px;letter-spacing:.085em;color:#ffffffd6;white-space:nowrap;transition:opacity .65s}
+#hint.gone{opacity:0}
+aside,dialog{color:var(--snow);background:rgba(16,17,20,.94);backdrop-filter:blur(26px);border:1px solid #ffffff24;border-radius:20px;box-shadow:0 16px 46px #0007;padding:21px 24px;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#ffffff25 transparent}
+aside{width:min(353px,calc(100vw - 2*var(--edge)));position:absolute;right:max(var(--edge),env(safe-area-inset-right));bottom:calc(max(var(--space),env(safe-area-inset-bottom)) + 59px);max-height:calc(100dvh - var(--space) - 87px - env(safe-area-inset-bottom));overflow:auto}
+header,.row,label,dl div{display:flex;align-items:center;justify-content:space-between}
+header{margin-bottom:19px}
+header button{width:31px;min-width:31px;height:31px;margin-right:-6px;color:var(--dim)}
+h2{font-size:17px;font-weight:500;letter-spacing:.07em;margin:0}
+fieldset{border:none;padding:0;margin:0 0 17px;min-width:0}
+legend,label,.row{font-size:13px;color:#e0e0e0}
+legend{padding:0;margin-bottom:9px}
+.switch{border-radius:9px;display:flex;padding:3px;background:#ffffff0c;gap:1px}
+.switch button{border-radius:6px;font-size:12px;color:#c1c4c9;height:30px;padding:0 13px}
+#source button{padding:0;flex:1}
+.switch button[aria-pressed=true],.switch button[aria-pressed=true]:hover{background:#ffffff21;color:#fff}
+.row+.row{margin-top:12px}
+small{display:block;font-size:12px;line-height:1.75;color:var(--dim);margin:10px 0 0}
+#sourceText{min-height:42px}
+#pin{position:fixed;width:15px;height:15px;border:1.3px solid white;border-radius:50%;box-shadow:0 0 0 1.3px #1119,inset 0 0 0 1px #1119;transform:translate(-50%,-50%)}
+#probe{width:min(272px,calc(100vw - 36px));padding:12px 18px 16px;max-height:calc(100dvh - 32px);border-radius:17px;bottom:auto;top:calc(var(--space) + 62px)}
+#probe.left{left:var(--edge);right:auto}
+#probe.lower{bottom:calc(var(--space) + 62px);top:auto}
+#probe h2{font-size:14px}
+#probe header{margin-bottom:6px}
+#diagram{display:block;width:100%;height:auto;background:#ffffff08;border-radius:7px;overflow:hidden}
+.readings{display:flex;justify-content:space-between;margin-top:10px;gap:12px;color:var(--dim);font-size:12px}
+.readings b{display:block;color:var(--snow);font-weight:400;font-size:14px;font-variant-numeric:tabular-nums}
+#caption{margin-top:7px}
+@media(max-height:490px){#probe,#probe.lower{top:50%;bottom:auto;transform:translateY(-50%)}}
+.divider{height:1px;background:var(--hair);margin:18px 0}
+output,dd{font-variant-numeric:tabular-nums;color:var(--warm)}
+input{display:block;width:100%;margin:5px 0 12px;height:17px;cursor:pointer;accent-color:var(--warm);appearance:none;background:transparent}
+input::-webkit-slider-runnable-track{border-radius:4px;background:linear-gradient(to right,var(--warm) var(--pc),#fff3 var(--pc));height:3px}
+input::-webkit-slider-thumb{appearance:none;border-radius:50%;height:12px;width:12px;margin-top:-4.5px;background:var(--snow)}
+input::-moz-range-track{background:#fff3;height:3px}
+input::-moz-range-progress{background:var(--warm)}
+input:disabled{opacity:.4;cursor:auto}
+dialog{width:min(460px,92vw);max-height:89dvh;padding:25px 28px;user-select:text}
+dialog::backdrop{background:#0008}
+dialog p{font-size:14px;line-height:1.85;color:#e0e0e1;margin:0 0 12px}
+dialog b{font-weight:500;color:var(--warm);padding:0 3px}
+dl{margin:19px 0;padding:14px 0;border-block:1px solid var(--hair);display:grid;grid-template-columns:1fr 1fr;gap:9px 24px}
+dl div{font-size:12px;color:#cecfd3}
+dd{margin:0;font-size:14px}
+.shortcuts{font-size:12px;color:#ddd;margin-top:20px}
+@media(max-width:820px){
+  #hint{bottom:60px;text-shadow:0 1px 4px black,0 0 10px black}
+  .stats{gap:12px}
+  .tools{gap:3px}
+}
+@media(max-width:590px){
+  :root{--edge:16px;--space:18px}
+  #info{font-size:18px;gap:9px}
+  .brand{width:35px;height:35px}
+  #play{margin:0;width:40px;height:40px}
+  #tune{margin:0 6px 0 2px;padding:0;min-width:39px;height:39px}
+  #tune span,.stats i,.stats span:last-child{display:none}
+  .stats span{font-size:11px;gap:6px}
+  .stats b{font-size:15px}
+  aside{padding:17px 19px}
+  dialog{padding:20px}
+  dl{gap:10px}
+  dl div{display:block}
+}
+@media(max-height:500px){:root{--space:12px;--edge:17px}.north,.south{transform:scale(.94)}#hint{bottom:9px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<body>
+<canvas id="universe" tabindex="0" aria-label="黑洞观测窗口，拖动改变视角，滚轮缩放，空格暂停，H 隐藏控制"></canvas>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;pointer-events:none" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 44 44">
+    <g transform="rotate(-20 22 22)">
+      <path d="M7 23a15 15 0 1 1 30-1M8 27a15 15 0 0 0 28 0" stroke-width="1.6"/>
+      <path d="M8 19C-19 27 70 27 36 19M10 22C11 6 31 5 33 20M12 28Q22 40 32 28" stroke-width="1.3"/>
+    </g>
+  </symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M8 6 9.5 3.8h5L16 6h3.8A2.2 2.2 0 0 1 22 8.2v9.6a2.2 2.2 0 0 1-2.2 2.2H4.2A2.2 2.2 0 0 1 2 17.8V8.2A2.2 2.2 0 0 1 4.2 6Z"/><circle cx="12" cy="13" r="4.1"/></symbol>
+  <symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+  <symbol id="i-exit" viewBox="0 0 24 24"><path d="M9 4v5H4m11-5v5h5M9 20v-5H4m11 5v-5h5"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3.5 10A8.7 8.7 0 1 1 5 17.2M3.5 4.5V10H9"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6.5v11m6-11v11" stroke-width="2.8"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5Z" fill="currentColor"/></symbol>
+  <symbol id="i-hide" viewBox="0 0 24 24"><path d="M3 3l18 18M10 5.4q7-1 12 6.6-1 2.2-3.5 4.3M6.5 7Q3.9 9 2 12q5 9 15 5.8M9.2 9.7a3.6 3.6 0 0 0 5.1 5.1"/></symbol>
+  <symbol id="i-tune" viewBox="0 0 24 24"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8v-.3" stroke-width="2"/></symbol>
+  <symbol id="i-cross" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+</svg>
+<div id="loader"><svg><use href="#mark"/></svg><span>正在计算光路</span></div>
+<main id="controls">
+  <div class="north">
+    <button id="info" title="成像原理与操作" aria-haspopup="dialog">
+      <svg class="brand"><use href="#mark"/></svg>
+      <span>史瓦西黑洞</span><svg class="note"><use href="#i-info"/></svg>
+    </button>
+    <div class="tools">
+      <button id="photo" title="导出高清 PNG  (S)" aria-label="导出高清 PNG"><svg><use href="#i-camera"/></svg></button>
+      <button id="full" title="全屏  (F)" aria-label="全屏"><svg><use href="#i-full"/></svg></button>
+    </div>
+  </div>
+  <div class="south">
+    <div class="stats">
+      <button id="play" title="暂停  (空格)" aria-label="暂停"><svg><use href="#i-pause"/></svg></button>
+      <span>仰角 <b id="alt"></b></span><i></i><span>视场 <b id="fov"></b></span>
+    </div>
+    <div id="hint">拖动环视　·　滚轮缩放　·　点按查看光路</div>
+    <div class="tools">
+      <button id="reset" title="重置视角  (R)" aria-label="重置视角"><svg><use href="#i-reset"/></svg></button>
+      <button id="hide" title="隐藏界面  (H)" aria-label="隐藏界面"><svg><use href="#i-hide"/></svg></button>
+      <button id="tune" aria-label="观测设置" aria-expanded="false" aria-controls="panel"><svg><use href="#i-tune"/></svg><span>观测设置</span></button>
+    </div>
+  </div>
+  <span id="pin" hidden></span>
+  <aside id="probe" hidden aria-live="polite">
+    <header><h2 id="dest"></h2><button id="unpin" aria-label="关闭光路"><svg><use href="#i-cross"/></svg></button></header>
+    <svg id="diagram" viewBox="-120 -52 240 104" aria-label="光线轨道平面上的极坐标图，黑圆代表事件视界">
+      <circle id="horizon" cx="0" cy="0" fill="black" stroke="#ffffff55" stroke-width=".7"/>
+      <polyline id="track" fill="none" stroke="#ffce90" stroke-width="1.45"/>
+    </svg>
+    <div class="readings">
+      <span>碰撞参数 b <b id="impact"></b></span>
+      <span>最近半径 <b id="minimum"></b></span>
+    </div>
+    <small id="caption"></small>
+  </aside>
+  <aside id="panel" hidden>
+    <header><h2>观测设置</h2><button id="dismiss" aria-label="关闭设置"><svg><use href="#i-cross"/></svg></button></header>
+    <fieldset><legend>光源</legend>
+      <div class="switch" id="source">
+        <button data-mode="0" aria-pressed="true">完整场景</button><button data-mode="1">轨道光团</button><button data-mode="2">仅星空</button><button data-mode="3">仅气体</button>
+      </div>
+      <small id="sourceText"></small>
+    </fieldset>
+    <div class="row"><span>观测波段</span>
+      <div class="switch" id="spectra"><button data-spec="0" aria-pressed="true" title="全频段能量按观测温度着色">全波段</button><button data-spec="1" title="积分 380 至 780 纳米热辐射">可见光</button></div>
+    </div>
+    <div class="divider"></div>
+    <label for="ev">曝光 <output id="evVal"></output></label>
+    <input id="ev" type="range" min="-3" max="3" step=".05" value="0">
+    <label for="roll">相机倾斜 <output id="rollVal"></output></label>
+    <input id="roll" type="range" min="-90" max="90" step=".5">
+    <label for="rate">播放速度 <output id="rateVal"></output></label>
+    <input id="rate" type="range" min="-3" max="2" step=".5" value="0">
+    <div class="divider"></div>
+    <div class="row"><span>视角</span><div id="presets" class="switch"><button data-view="0">侧视</button><button data-view="1">掠视</button><button data-view="2">俯视</button></div></div>
+    <div class="row"><span>画质</span><div id="quality" class="switch"><button data-quality="0" aria-pressed="true">自动</button><button data-quality="1">原生</button><button data-quality="2">精细</button></div></div>
+    <small id="qualityText">动态调整分辨率，暂停后逐帧细化。</small>
+  </aside>
+</main>
+<dialog id="about">
+  <header><h2>光如何到达相机</h2><button id="close" aria-label="关闭说明"><svg><use href="#i-cross"/></svg></button></header>
+  <p>沿着上方的亮弧看向两侧，你会看到它与前方的发光带相接。它们来自同一片气体。远侧的光经过弯折，能从黑洞上方和下方到达你的位置。</p>
+  <p>切到<b>轨道光团</b>，找一找主像对侧的细小弯弧。它们来自同一个光团，因为光程不同，你也看到了它过去的位置。</p>
+  <p>切到<b>仅星空</b>，可以看到光被捕获形成的阴影。它看起来比事件视界大。若有气体在前方发光，阴影范围内也能收到光。</p>
+  <p><b>点按画面</b>可以查看该方向的反向光路。图中黑圆代表事件视界。碰撞参数低于 3√3 r<sub>g</sub> 时，这条视线收不到远方星光。</p>
+  <dl>
+    <div><dt>事件视界半径</dt><dd>2 r<sub>g</sub></dd></div>
+    <div><dt>光子球半径</dt><dd>3 r<sub>g</sub></dd></div>
+    <div><dt>气体径向范围</dt><dd>6–42 r<sub>g</sub></dd></div>
+    <div><dt>静止相机半径</dt><dd>80 r<sub>g</sub></dd></div>
+  </dl>
+  <small>采用无自旋、无电荷模型，r<sub>g</sub> = GM/c²。按史瓦西零测地线反向追踪，计算光行时、频移和吸收。气体密度、温度与远方星空由程序生成。全波段按热辐射色度显示，可见光模式对气体的光谱积分。播放 1× 时，每秒推进 3 GM/c³。</small>
+  <div class="shortcuts">空格暂停　H 隐藏界面　R 重置视角　F 全屏　S 存图</div>
+</dialog>
+<div id="status" role="status" hidden></div>
+<script type="x-shader/x-fragment" id="fields">#version 300 es
+precision highp float;
+precision highp sampler2D;
+in vec2 uv;
+out vec4 result;
+uniform sampler2D randoms;
+uniform int makeSky;
+const float TAU=6.28318530718;
+// Periodic in x. Each channel of the seed holds independent lattice noise.
+vec4 n(vec2 p){
+    vec2 i=floor(p),f=fract(p);
+    return textureLod(randoms,(i+.5+f*f*(3.-2.*f))/256.,0.)-.5;
+}
+vec4 fbm(vec2 p){
+    return n(p)+.55*n(2.*p+39.35)+.32*n(4.*p-17.7)+.19*n(8.*p+127.6)+
+           .105*n(16.*p+36.01)+.055*n(32.*p);
+}
+vec4 gas(vec2 local){
+    // Material coordinates are azimuth, log radius. Warp them on several
+    // scales to resolve knots and filaments instead of concentric stripes.
+    vec2 p=local*256.;
+    vec4 c=fbm(p*vec2(.052,.106));
+    vec4 w=fbm(p*vec2(.165,.43)+1.25*c.xy);
+    vec2 q=p+vec2(2.1,2.85)*c.yx+vec2(.85,1.4)*w.zw;
+    vec4 d=fbm(q*vec2(.25,.96)+w.xy*.92);
+    vec4 fine=fbm(q*vec2(.84,2.34)+d.xy*1.1);
+    vec4 cell=fbm(p*vec2(1.,1.65)+c.xy*7.+w.zw*2.1);
+    float rho=.62*c.x+.55*w.y+.8*d.x+.57*fine.y+.46*cell.z;
+    float temp=.42*c.w+.48*w.x+.49*d.z+.47*fine.x+.28*cell.w;
+    float z=.74*c.z+.51*w.w+.32*d.y;
+    float knots=max(0.,1.4*cell.y+.38*fine.z+.25*w.z-.36);
+    return clamp(.5+vec4(.44*rho,.53*temp,.55*z,knots-.5),0.,1.);
+}
+vec3 points(vec2 dims, float prob, float size, float power, vec2 shift){
+    vec2 p=uv*dims;
+    vec4 r=textureLod(randoms,(floor(p)+.5+shift)/256.,0.);
+    vec4 t=textureLod(randoms,(floor(p)*vec2(17.,7.)+12.5+shift)/256.,0.);
+    r=fract(r+t.wzxy);
+    if(r.w>prob)return vec3(0.);
+    vec2 d=(fract(p)-mix(vec2(.25),vec2(.75),r.xy))*vec2(dims.y*2./dims.x,1.);
+    float light=pow(r.z,5.);
+    float sigma=size*(.75+.53*light);
+    float kernel=exp(-.5*dot(d,d)/(sigma*sigma));
+    vec3 col=mix(vec3(1.,.68,.44),vec3(.59,.78,1.),smoothstep(.06,.85,t.y));
+    return col*kernel*power*(.094+.906*light);
+}
+vec3 sky(vec2 local){
+    // Specific radiance at infinity. A synthetic stellar population with
+    // variable dust extinction, parameterised solely by a direction.
+    float lat=(uv.y-.5)*3.14159265;
+    vec2 p=local*vec2(256.,128.);
+    vec4 a=fbm(p*.0625), b=fbm(p*.25+a.yz*1.46);
+    vec4 c=fbm(p*.5+2.25*b.xy+.8*a.zw);
+    vec4 d=fbm(p*2.+4.*a.wx+b.yz*1.5);
+    float l=lat+.048*a.y+.025*b.x;
+    float band=exp(-abs(l)*7.);
+    float cloud=exp2(1.55*a.z+1.25*b.z+.99*c.w+.72*d.y);
+    float dust=exp2(-max(0.,1.35+c.x+2.1*b.y+1.13*d.x)*exp(-abs(13.*l)));
+    vec3 stars=points(vec2(1024,512),.26+.32*band,.087,.083,vec2(0.))+
+               points(vec2(512,256),.052+.17*band,.059,.127,vec2(73.,3.));
+    vec3 glow=mix(vec3(.45,.61,1.0),vec3(1.,.80,.62),clamp(b.x+a.w+.27,0.,1.));
+    vec3 field=glow*(.013+.19*band)*cloud*dust+
+               vec3(.014,.019,.029)*(.72+a.x*.4+.37*c.z)+
+               stars*mix(.43,1.,dust);
+    return field*sqrt(max(0.,cos(lat)));
+}
+vec4 field(vec2 coord){if(makeSky==1)return vec4(sky(coord),1.);return gas(coord);}
+void main(){
+    if(makeSky==2){
+        vec3 stars=points(vec2(256,256),.14,.119,.97,vec2(33.,57.))+
+                   points(vec2(512,512),.14,.169,.49,vec2(4.,23.))+
+                   points(vec2(128,128),.033,.077,1.65,vec2(59.,183.));
+        result=vec4(stars,1.);
+        return;
+    }
+    result=field(uv);
+    if(uv.x>.82)result=mix(result,field(uv-vec2(1,0)),smoothstep(.82,1.,uv.x));
+}
+</script>
+<script type="x-shader/x-fragment" id="camera">#version 300 es
+precision highp float;
+precision highp sampler2D;
+out vec4 result;
+uniform vec2 viewport, jitter;
+uniform vec3 eye, rightAxis, upAxis;
+uniform float scale, elapsed, exposure, samples, noisePhase;
+uniform int mode, spectrum, raw;
+uniform sampler2D rays, bounds, escapeAngle, gasField, starlight, thermal, stars;
+const float PI=3.14159265359, TAU=6.28318530718, BC=5.19615242271;
+const float R=80., EYE_E=1.01273936708, BMAX=81.0191493667;
+const float WIDTH=513., ROWS=4096., SPLIT=448., HINV=200.;
+const float HALF_HEIGHT=.008;
+float tableY(float b){
+    float z=max(1.e-13,(b-BC)/(BMAX-BC));
+    float m=b<=BC ? SPLIT*b/BC : (z<1./4096. ?
+      max(SPLIT,960.+32.*log(4096.*z)):
+      960.+(ROWS-1.-960.)*(pow(z,1./3.)-.0625)/.9375);
+    return (m+.5)/ROWS;
+}
+vec3 background(vec3 dir){
+    // Coordinate change on the observer's celestial sphere. There is no
+    // emitter attached to the camera; all light is evaluated after deflection.
+    vec3 z=normalize(vec3(-.24,.57,.9));
+    vec3 x=normalize(cross(z,vec3(0.,1.,0.)));
+    vec2 uv=vec2(atan(dot(dir,cross(z,x)),dot(dir,x))/TAU+.5,
+                 asin(clamp(dot(dir,z),-1.,1.))/PI+.5);
+    vec2 dx=dFdx(uv),dy=dFdy(uv);
+    dx.x-=floor(dx.x+.5);dy.x-=floor(dy.x+.5);
+    vec3 rgb=textureGrad(starlight,uv,dx,dy).rgb;
+    vec2 repeatStars=vec2(9.,4.5);
+    vec3 pinpoints=textureGrad(stars,uv*repeatStars,dx*repeatStars,dy*repeatStars).rgb;
+    rgb+=pinpoints*(1.01+2.5*rgb.g)*sqrt(max(.0,1.-abs(dot(dir,z))*.93));
+    return rgb*rgb*.154*pow(EYE_E,4.);
+}
+// g^4 times a grey source function. The spectrum table encodes Planck
+// colors and the fraction seen in a visible-light passband.
+vec3 planck(float observedT){
+    vec4 bb=textureLod(thermal,vec2((clamp(observedT,400.,16000.)-400.+5.)/15610.,.5),0.);
+    float u=observedT/4000.;
+    return bb.rgb*(u*u*u*u)*(spectrum==1?bb.a:1.);
+}
+vec4 gas(vec3 e,float r,float t,float omega,float lod){
+    // Two differentially rotating populations with smoothly overlapping lifetimes.
+    // Each window is evaluated at the local emission event, never at screen time.
+    float lr=log(r/6.);
+    float q=atan(e.y,e.x)/TAU;
+    float a=t/108.;
+    vec2 age=fract(vec2(a,a+.5))-.5;
+    vec2 phi=q-omega*108./TAU*age+vec2(.071,.416)+floor(vec2(a,a+.5))*.381966;
+    float w=.5+.5*cos(TAU*age.x);
+    float y=lr*.465+.052;
+    vec4 n1=textureLod(gasField,vec2(phi.x,y+e.z*.109),lod);
+    vec4 n2=textureLod(gasField,vec2(phi.y,y-e.z*.117),lod);
+    vec4 d=mix(n2,n1,w);
+    d.xyz=(d.xyz-.5)*inversesqrt(w*w+(1.-w)*(1.-w));
+    return d;
+}
+void transfer(inout vec4 intensity,vec3 e,float u,float t,float lz,float dl,float lod){
+    if(u>=.16666667 || u<=.02380952)return;
+    float r=1./u;
+    float omega=mode==1?.04590479962:u*sqrt(u);
+    // eta=nu_em/E_infinity. Off the midplane take a pressure-supported,
+    // co-rotating layer and normalize its four-velocity at the actual latitude.
+    float eta=(1.-omega*lz)*inversesqrt(max(.001,1.-2.*u-(r*omega)*(r*omega)*(1.-e.z*e.z)));
+    float g=EYE_E/eta;
+    float proper=dl*eta*r*r;
+    float T,alpha;
+    if(mode==1){
+        // Standalone, optically thin orbiting cloud. Center at r=7.8.
+        float phase=t*0.04590479962+.55;
+        vec3 dp=e*r-7.8*vec3(cos(phase),sin(phase),0.);
+        float d2=dot(dp,dp);
+        if(d2>1.82)return;
+        alpha=.47*exp(-d2*8.7);
+        T=5100.-1100.*min(1.,d2);
+    }else{
+        vec4 d=gas(e,r,t,omega,lod);
+        float h=.00162+.00065*smoothstep(10.,35.,r);
+        float z=(e.z-.005*d.z)/h;
+        float density=exp2(7.8*d.x+1.9*d.y-.7213475*z*z);
+        density*=smoothstep(6.,6.92,r)*(1.-smoothstep(22.,42.,r));
+        density*=1.-smoothstep(.0062,HALF_HEIGHT,abs(e.z));
+        alpha=.051*density*pow(6.*u,2.22)*u/h;
+        float heat=exp2(.83*d.y+.29*d.x+.78*d.w-.022*z*z);
+        T=4060.*pow(6.*u,.805)*heat;
+    }
+    float trans=exp(-alpha*proper);
+    intensity.rgb+=intensity.a*(1.-trans)*planck(T*g);
+    intensity.a*=trans;
+}
+// Restrict the quadrature to the intervals where the null ray can see gas.
+// x always increases inward. The far leg mirrors x and t about periapsis.
+void segment(inout vec4 I,vec3 tangent,float k,float s,float lz,float row,
+             float x0,float x1,float sweep,float time2,float signX,float lod){
+    float width=abs(x1-x0);
+    if(width<.0000008)return;
+    int steps=int(clamp(ceil((7.+width*81.)*samples),5.,128.));
+    float dx=(x1-x0)/float(steps);
+    float dl=abs(dx)/s;
+    uvec2 pix=uvec2(gl_FragCoord.xy);
+    uint hash=pix.x*2384951u+pix.y*439279u;
+    hash=(hash^(hash>>16))*2654435761u;
+    float noise=float((hash>>10)&4095u)/4096.;
+    float x=x0+dx*fract(.5+.86*(noise-.5)+noisePhase);
+    float angle=sweep+signX*k*x;
+    float da=signX*k*dx;
+    vec3 e=cos(angle)*eye+sin(angle)*tangent;
+    vec3 de=-sin(angle)*eye+cos(angle)*tangent;
+    float ca=cos(da),sa=sin(da);
+    for(int j=0;j<128;j++){
+        if(j>=steps || I.a<.001)break;
+        vec2 ut=textureLod(rays,vec2((x*HINV+.5)/WIDTH,row),0.).rg;
+        float emission=elapsed-(time2+signX*ut.y);
+        transfer(I,e,ut.x,emission,lz,dl,lod);
+        vec3 prev=e;
+        e=ca*e+sa*de; de=ca*de-sa*prev;
+        x+=dx;
+    }
+}
+void integrate(inout vec4 I,vec3 tangent,float b,float row,float lod){
+    vec4 m=textureLod(bounds,vec2(.5,row),0.);
+    if(m.y<=m.x)return;
+    float lz=-b*cross(eye,tangent).z;
+    float s=sqrt(25.+b*b), k=b/s;
+    float amplitude=length(vec2(eye.z,tangent.z));
+    float origin=amplitude<.000001?0.:atan(eye.z,tangent.z);
+    float hh=mode==1?.18:HALF_HEIGHT;
+    float halfArc=asin(min(1.,hh/max(1.e-7,amplitude)));
+    for(int side=0;side<2;side++){
+        if(side==1 && (b<=BC || I.a<.001))break;
+        float signX=side==0?1.:-1.;
+        float sweep=side==0?0.:m.z;
+        float time2=side==0?0.:m.w;
+        float start=side==0?m.x:m.y;
+        float finish=side==0?m.y:m.x;
+        if(amplitude<=hh){
+            segment(I,tangent,k,s,lz,row,start,finish,sweep,time2,signX,lod);
+        }else{
+            float lo=origin+sweep+signX*k*start;
+            float hi=origin+sweep+signX*k*finish;
+            float center=PI*ceil((lo-halfArc)/PI);
+            for(int j=0;j<2;j++){
+                float a=max(lo,center-halfArc), c=min(hi,center+halfArc);
+                if(c>a){
+                    float from=clamp(start+signX*(a-lo)/k,m.x,m.y);
+                    float to=clamp(start+signX*(c-lo)/k,m.x,m.y);
+                    segment(I,tangent,k,s,lz,row,from,to,sweep,time2,signX,lod);
+                }
+                center+=PI;
+                if(center-halfArc>hi)break;
+            }
+        }
+    }
+}
+vec3 develop(vec3 L){
+    // A global photographic response only. No post-process blur or light overlay.
+    vec3 x=L*exposure;
+    vec3 y=x*(1.6*x+.48)/(x*(1.6*x+1.03)+.36);
+    return mix(12.92*y,1.055*pow(y,vec3(1./2.4))-.055,step(.0031308,y));
+}
+void main(){
+    vec2 xy=(gl_FragCoord.xy+jitter-.5*viewport)*scale;
+    float d=max(length(xy),.000001);
+    vec3 T=length(xy)>.0000002?(xy.x*rightAxis+xy.y*upAxis)/d:rightAxis;
+    float b=max(.00001,BMAX*d*inversesqrt(1.+d*d));
+    float row=tableY(b);
+    float angle=textureLod(escapeAngle,vec2(.5,row),0.).r;
+    vec3 sky=background(cos(angle)*eye+sin(angle)*T);
+    // Approximate footprint of the highly compressed, multiply imaged flow.
+    float footprint=74.+abs(T.z)*(95.+188./max(abs(b-BC),.13));
+    float lod=max(0.,log2(scale*BMAX*footprint)-(raw==1?1.9:.20));
+    vec3 light=vec3(0.);
+    // Narrow higher-order images require subpixel integration. Sample the
+    // radial impact parameter symmetrically within the sensor pixel.
+    float db=scale*BMAX*pow(1.+d*d,-1.5);
+    int raysPerPixel=(raw==0 && abs(b-BC)<max(.05,db*1.6))?24:1;
+    for(int n=0;n<24;n++){
+        if(n>=raysPerPixel)break;
+        float sub=b+db*((float(n)+.5)/float(raysPerPixel)-.5);
+        vec4 I=vec4(0.,0.,0.,1.);
+        if(mode!=2)integrate(I,T,sub,tableY(sub),lod);
+        if(sub>BC && mode!=3) I.rgb+=I.a*sky;
+        light+=I.rgb;
+    }
+    light/=float(raysPerPixel);
+    result=vec4(raw==1?light:develop(light),1.);
+}
+</script>
+<script>
+// Length GM/c², time GM/c³. Static tetrad at r=80. This module also runs in Node.
+const Orbits=(()=>{
+  const R=80, BC=Math.sqrt(27), MAX=R/Math.sqrt(1-2/R), N=4096, K=448, W=513, H=1/200;
+  // A logarithmic interval resolves the divergence in the scattering angle.
+  // Beyond the join, a cubic spacing keeps the outer gas and sky well sampled.
+  const J=960, logWidth=16, join=(MAX-BC)/4096;
+  const toB=i=>i<K?BC*i/K:BC+(i<J?join*Math.exp(logWidth*((i-K)/(J-K)-1)):
+    (MAX-BC)*(.0625+.9375*(i-J)/(N-1-J))**3);
+  const toRow=b=>b<=BC?K*b/BC:b<BC+join?Math.max(K,J+(J-K)/logWidth*Math.log((b-BC)/join)):
+    J+(N-1-J)*(Math.cbrt((b-BC)/(MAX-BC))-.0625)/.9375;
+  /* Tracing into the past in each ray's own plane. Use x=ψ s/b so that
+     nearly radial rays are well-conditioned. Energy at infinity = 1.
+     u=1/r, v=du/dx; t is positive lookback time in Schwarzschild coordinates.
+     The trajectory is symmetric in angle and time about periapsis. */
+  function solve(b,i=0,map=null,meta=null,extra=null,step=H,locus=null){
+    const s=Math.hypot(b,5), k=b/s, k2=k*k, v0=Math.sqrt(Math.max(0,1-(b/MAX)**2))/s;
+    let u=1/R,v=v0,t=0,x=0;
+    function advance(h,clock=true){
+      const a1=k2*u*(3*u-1);
+      const u2=u+.5*h*v, v2=v+.5*h*a1, a2=k2*u2*(3*u2-1);
+      const u3=u+.5*h*v2,v3=v+.5*h*a2, a3=k2*u3*(3*u3-1);
+      const u4=u+h*v3, v4=v+h*a3, a4=k2*u4*(3*u4-1);
+      if(clock) t+=h/(6*s)*(1/(u*u*(1-2*u))+2/(u2*u2*(1-2*u2))+
+                         2/(u3*u3*(1-2*u3))+1/(u4*u4*(1-2*u4)));
+      u+=h*(v+2*v2+2*v3+v4)/6;
+      v+=h*(a1+2*a2+2*a3+a4)/6;
+      x+=h;
+    }
+    // Optional meridional plot. Continue through the non-emitting region
+    // until the horizon or infinity. No time coordinate is needed here.
+    if(locus){
+      let closest=R;
+      while(x<34 && u>0 && u<.5){
+        const r=1/u;
+        closest=Math.min(closest,r);
+        locus(r*Math.cos(k*x),r*Math.sin(k*x));
+        advance(step,false);
+      }
+      const caught=u>=.5;
+      const angle=k*(x+(caught ? .5-u : -u)/v);
+      if(caught)locus(2*Math.cos(angle),2*Math.sin(angle));
+      return {closest:caught?2:closest,caught,angle};
+    }
+    // Angular distance on the outward ray from the observer to infinity.
+    let sky=0;
+    if(b>BC){
+      while(u>0) advance(-.01,false);
+      sky=(-x+Math.atan(k*u/v)/k)*k;
+      u=1/R; v=v0; x=0;
+    }
+    let start=-1,end=-1,turn=-1,tt=0;
+    let stop=100, j=0;
+    const captured=b<=BC;
+    // Refine a bracketed event inside one Runge-Kutta step.
+    function event(x0,u0,vp,t0,goal){
+      const h=x-x0, U=u,V=v,T=t,X=x;
+      let part=goal===0?vp/(vp-V):(goal-u0)/(U-u0);
+      for(let z=0;z<3;z++){
+        u=u0;v=vp;t=t0;x=x0;
+        advance(h*part);
+        part=Math.min(1,Math.max(0,part-(goal===0?v/(k2*u*(3*u-1)):(u-goal)/v)/h));
+      }
+      if(goal===0){turn=x;tt=t}
+      const value=x;
+      u=U;v=V;x=X;t=T;
+      return value;
+    }
+    while(x<=stop && x<20){
+      if(map && j<W){
+        const p=(i*W+j)*2;
+        map[p]=u;map[p+1]=t;
+      }
+      j++;
+      const refine=u<.026 && b<14?4:1, hh=step/refine;
+      for(let m=0;m<refine;m++){
+        const x0=x,u0=u,vp=v,t0=t;
+        advance(hh);
+        if(start<0 && u>=1/42) start=event(x0,u0,vp,t0,1/42);
+        if(end<0 && u>=1/6) {
+          end=event(x0,u0,vp,t0,1/6);
+          if(captured)stop=x+3*step;
+        }
+        if(turn<0 && v<=0 && !captured){
+          event(x0,u0,vp,t0,0);
+          if(end<0)end=turn;
+          stop=x+3*step;
+        }
+      }
+    }
+    if(start<0)start=end=0;
+    const sweep=turn<0?0:2*k*turn;
+    if(meta){
+      meta.set([start,end,sweep,tt*2],i*4);
+      extra[i]=captured?0:sky+sweep;
+    }
+    return {start,end,sweep,time:tt*2,sky:captured?0:sky+sweep,turn,k,s};
+  }
+  function build(){
+    const path=new Float32Array(N*W*2), meta=new Float32Array(4*N), sky=new Float32Array(N);
+    for(let i=0;i<N;i++)solve(toB(i),i,path,meta,sky);
+    return {path,meta,sky};
+  }
+  return {R,BC,MAX,N,K,W,H,toRow,toB,solve,build};
+})();
+if(typeof module!=='undefined' && module.exports)module.exports=Orbits;
+
+// Analytic CIE 1931 fit from Wyman, Sloan & Shirley, JCGT 2013, eq. (4).
+function makeSpectra(){
+  const colors=new Float32Array(1561*4);
+  const luts=[];
+  for(let w=380;w<=780;w+=2){
+    const gauss=(mu,a,b)=>Math.exp(-.5*((w-mu)*(w<mu?a:b))**2);
+    const x=.362*gauss(442,.0624,.0374)+1.056*gauss(599.8,.0264,.0323)-.065*gauss(501.1,.049,.0382);
+    const y=.821*gauss(568.8,.0213,.0247)+.286*gauss(530.9,.0613,.0322);
+    const z=1.217*gauss(437,.0845,.0278)+.681*gauss(459,.0385,.0725);
+    luts.push([w,x,y,z]);
+  }
+  for(let i=0;i<1561;i++){
+    const T=400+i*10;
+    let X=0,Y=0,Z=0;
+    for(const [w,x,y,z] of luts){
+      const p=(550/w)**5/Math.expm1(14387768.77/(T*w));
+      X+=p*x;Y+=p*y;Z+=p*z;
+    }
+    const col=[3.2406*X-1.5372*Y-.4986*Z,-.9689*X+1.8758*Y+.0415*Z,.0557*X-.2040*Y+1.057*Z];
+    colors.set([...col.map(v=>Math.max(0,v/Y)),Y*(4000/T)**4],4*i);
+  }
+  const norm=colors[360*4+3];
+  for(let i=3;i<colors.length;i+=4)colors[i]/=norm;
+  return colors;
+}
+function randomMap(){
+  let a=685347;
+  return Uint8Array.from({length:256*256*4},()=>{
+    a^=a<<13;a^=a>>>17;a^=a<<5;return a>>>24;
+  });
+}
+function makeRenderer(canvas,fields,camera){
+  const gl=canvas.getContext('webgl2',{alpha:false,antialias:false,depth:false,stencil:false,preserveDrawingBuffer:true,powerPreference:'high-performance'});
+  if(!gl)throw Error('此浏览器无法启动 WebGL 2。请在 Chrome 或 Edge 中开启图形加速后重试。');
+  const smooth=!!gl.getExtension('OES_texture_float_linear');
+  const hdr=!!gl.getExtension('EXT_color_buffer_float');
+  const maxSize=gl.getParameter(gl.MAX_TEXTURE_SIZE);
+  if(maxSize<Orbits.N)throw Error('显卡支持的纹理尺寸过小，至少需要 4096 像素。');
+  const vertex='#version 300 es\nout vec2 uv;void main(){uv=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(uv*2.-1.,0.,1.);}';
+  function program(fragment){
+    const p=gl.createProgram();
+    function attach(code,type){
+      const sh=gl.createShader(type);
+      gl.shaderSource(sh,code);gl.compileShader(sh);
+      gl.attachShader(p,sh);gl.deleteShader(sh);
+      return sh;
+    }
+    const a=attach(vertex,gl.VERTEX_SHADER), b=attach(fragment,gl.FRAGMENT_SHADER);
+    gl.linkProgram(p);
+    if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error([gl.getProgramInfoLog(p),gl.getShaderInfoLog(a),gl.getShaderInfoLog(b)].join('\n'));
+    gl.useProgram(p);
+    let uniforms={};
+    for(let i=0;i<gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i++){
+      const n=gl.getActiveUniform(p,i).name;
+      uniforms[n]=gl.getUniformLocation(p,n);
+    }
+    return {p,...uniforms};
+  }
+  const fb=gl.createFramebuffer();
+  function texture(slot,internal,width,height,format,type,data,repeat=false,mips=false){
+    let tex=gl.createTexture();
+    gl.activeTexture(gl.TEXTURE0+slot);gl.bindTexture(gl.TEXTURE_2D,tex);
+    const filter=(type===gl.FLOAT && !smooth)?gl.NEAREST:gl.LINEAR;
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,mips?gl.LINEAR_MIPMAP_LINEAR:filter);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,filter);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,repeat?gl.REPEAT:gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,slot>=7?gl.REPEAT:gl.CLAMP_TO_EDGE);
+    gl.texImage2D(gl.TEXTURE_2D,0,internal,width,height,0,format,type,data);
+    return tex;
+  }
+  function target(tex,w,h){
+    gl.bindFramebuffer(gl.FRAMEBUFFER,tex?fb:null);
+    if(tex){
+      gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,tex,0);
+      if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)throw Error('渲染缓存创建失败');
+    }
+    gl.viewport(0,0,w,h);
+  }
+  gl.disable(gl.DITHER);
+  const field=program(fields);
+  const seeds=texture(7,gl.RGBA8,256,256,gl.RGBA,gl.UNSIGNED_BYTE,randomMap(),true);
+  gl.uniform1i(field.randoms,7);
+  const draw=()=>gl.drawArrays(gl.TRIANGLES,0,3);
+  for(let i=0;i<3;i++){
+    const w=i===1?Math.min(maxSize,4096):2048,h=i===1?w/2:2048;
+    const tex=texture(i<2?3+i:8,gl.RGBA8,w,h,gl.RGBA,gl.UNSIGNED_BYTE,null,true,true);
+    target(tex,w,h);
+    gl.uniform1i(field.makeSky,i);draw();
+    gl.generateMipmap(gl.TEXTURE_2D);
+    if(i){
+      const aniso=gl.getExtension('EXT_texture_filter_anisotropic');
+      if(aniso)gl.texParameterf(gl.TEXTURE_2D,aniso.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(8,gl.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
+    }
+  }
+  gl.deleteProgram(field.p);gl.deleteTexture(seeds);
+  const {path,meta,sky}=Orbits.build();
+  texture(0,gl.RG32F,Orbits.W,Orbits.N,gl.RG,gl.FLOAT,path);
+  texture(1,gl.RGBA32F,1,Orbits.N,gl.RGBA,gl.FLOAT,meta);
+  texture(2,gl.R32F,1,Orbits.N,gl.RED,gl.FLOAT,sky);
+  texture(5,gl.RGBA32F,1561,1,gl.RGBA,gl.FLOAT,makeSpectra());
+  if(!smooth){
+    camera=camera.replace(/textureLod\((rays|thermal|bounds|escapeAngle),/g,'interp($1,')
+      .replace('float tableY',[
+       'vec4 interp(sampler2D tex,vec2 coord,float unused){',
+       'ivec2 sz=textureSize(tex,0); vec2 p=clamp(coord*vec2(sz)-.5,vec2(0),vec2(sz-1));',
+       'ivec2 a=ivec2(p),b=min(a+1,sz-1); vec2 t=fract(p);',
+       'return mix(mix(texelFetch(tex,a,0),texelFetch(tex,ivec2(b.x,a.y),0),t.x),',
+       'mix(texelFetch(tex,ivec2(a.x,b.y),0),texelFetch(tex,b,0),t.x),t.y);}',
+       'float tableY'].join('\n'));
+  }
+  const ray=program(camera);
+  gl.uniform1i(ray.stars,8);
+  ['rays','bounds','escapeAngle','gasField','starlight','thermal'].forEach((n,i)=>gl.uniform1i(ray[n],i));
+  const tone=program(['#version 300 es','precision highp float; precision highp sampler2D;',
+    'out vec4 result;uniform float exposure;uniform sampler2D sum;',
+    camera.substring(camera.indexOf('vec3 develop('),camera.indexOf('void main()')),
+    'void main(){result=vec4(develop(texelFetch(sum,ivec2(gl_FragCoord.xy),0).rgb),1.);}'].join('\n'));
+  gl.uniform1i(tone.sum,6);
+  let sumTex=null,frames=0;
+  function clear(){
+    frames=0;
+    if(sumTex){gl.deleteTexture(sumTex);sumTex=null;}
+  }
+  function render(s,w,h,quality=1,add=false){
+    add=add&&hdr;
+    if(w!==canvas.width||h!==canvas.height){
+      clear();canvas.width=w;canvas.height=h;
+    }
+    if(add){
+      if(!sumTex)sumTex=texture(6,gl.RGBA16F,w,h,gl.RGBA,gl.HALF_FLOAT,null);
+      target(sumTex,w,h);
+      if(!frames){gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);}
+      gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);
+    }else{frames=0;target(null,w,h);}
+    gl.useProgram(ray.p);
+    gl.uniform2f(ray.viewport,w,h);
+    const rad=Math.PI/180;
+    const a=s.az*rad,e=s.elev*rad,r=s.roll*rad,ca=Math.cos(a),sa=Math.sin(a),ce=Math.cos(e),se=Math.sin(e);
+    const C=[ca*ce,sa*ce,se],X=[-sa,ca,0],Y=[-ca*se,-sa*se,ce];
+    gl.uniform3fv(ray.eye,C);
+    gl.uniform3fv(ray.rightAxis,X.map((x,i)=>x*Math.cos(r)-Y[i]*Math.sin(r)));
+    gl.uniform3fv(ray.upAxis,Y.map((y,i)=>y*Math.cos(r)+X[i]*Math.sin(r)));
+    gl.uniform1f(ray.scale,2*s.tanHalf/Math.min(w,h));
+    gl.uniform1f(ray.samples,quality);
+    gl.uniform1f(ray.elapsed,s.t+(s.mode===1?s.cloudEpoch:0));
+    gl.uniform1f(ray.exposure,2**s.ev);
+    gl.uniform1i(ray.spectrum,s.spectrum);
+    gl.uniform1i(ray.mode,s.mode);
+    gl.uniform1i(ray.raw,add?1:0);
+    const phase=(i,base)=>{let f=1,x=0;while(i){f/=base;x+=(i%base)*f;i=Math.floor(i/base);}return x-.5};
+    gl.uniform2f(ray.jitter,frames?phase(frames,2):0,frames?phase(frames,3):0);
+    gl.uniform1f(ray.noisePhase,frames?phase(frames,5):0);
+    draw();
+    if(add){
+      gl.disable(gl.BLEND);target(null,w,h);
+      gl.useProgram(tone.p);
+      gl.uniform1f(tone.exposure,2**s.ev/(++frames));
+      draw();
+    }
+  }
+  return {render,clear,gl,hdr,maxSize,get frames(){return frames;}};
+}
+
+const $=id=>document.getElementById(id);
+const cv=$('universe'),rad=Math.PI/180;
+const defaults={az:36,elev:4.6,roll:9.5,tanHalf:.109};
+const s={...defaults,ev:2.4,mode:0,spectrum:0,t:78,cloudEpoch:0};
+const SPEED=3, BASE_EV=s.ev;
+const testing=location.search==='?check';
+let engine, quality=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,speed=1;
+let dirty=true,exporting=false,noticeTimer=0,lastMove=0,loopStart=0;
+let frame=0,prev=0,mean=25,autoLimit=1680000;
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const signed=n=>(n>0?'+':'')+n.toFixed(1);
+const hints=[
+ '看上下两道弧如何连回同一片绕行的气体。',
+ '同一个光团的光走了不同路径。沿暗区边缘找一找它的次像。',
+ '移除近处的气体，只看远方星光。拖动时，注意被拉成长弧的恒星。',
+ '关闭背景星空，观察吸积流的直接像和高阶像。'
+];
+function notice(text,duration=2300){
+  clearTimeout(noticeTimer);
+  $('status').hidden=false;$('status').textContent=text;
+  if(duration)noticeTimer=setTimeout(()=>$('status').hidden=true,duration);
+}
+function fail(e){
+  console.error(e);
+  $('loader').hidden=false;$('loader').classList.add('failed');
+  $('loader').textContent=e.message || String(e);
+}
+function configureButton(id,symbol,label,title){
+  $(id).querySelector('use').setAttribute('href','#i-'+symbol);
+  $(id).setAttribute('aria-label',label);$(id).title=label+'  ('+title+')';
+}
+function updateButtons(attr,value){
+  document.querySelectorAll('[data-'+attr+']').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset[attr]===value)));
+}
+function updateReadout(){
+  $('alt').textContent=signed(s.elev)+'°';
+  $('fov').textContent=(2*Math.atan(s.tanHalf*innerHeight/Math.min(innerWidth,innerHeight))/rad).toFixed(1)+'°';
+  $('roll').value=s.roll;
+  $('rollVal').textContent=signed(s.roll)+'°';
+  $('evVal').textContent=(s.ev-BASE_EV>0?'+':'')+(s.ev-BASE_EV).toFixed(2)+' EV';
+  $('rateVal').textContent=+speed.toFixed(3)+'×';
+  for(const id of ['roll','ev','rate']){
+    const el=$(id);
+    el.style.setProperty('--pc',100*(+el.value-el.min)/(el.max-el.min)+'%');
+  }
+}
+function invalidate(movement=false){
+  clearRay();
+  dirty=true;
+  if(movement)lastMove=performance.now();
+  updateReadout();
+}
+function clearRay(){$('probe').hidden=$('pin').hidden=true}
+function inspectRay(x,y){
+  if(!$('probe').hidden && Math.hypot(x-parseFloat($('pin').style.left),y-parseFloat($('pin').style.top))<12){clearRay();return}
+  const radius=Math.hypot(x-innerWidth/2,y-innerHeight/2);
+  const d=radius*2*s.tanHalf/Math.min(innerWidth,innerHeight);
+  const b=Orbits.MAX*d/Math.hypot(1,d);
+  const size=51/Math.max(11,b*1.38);
+  let pts=[],last=null;
+  if(Math.abs(b-Orbits.BC)<1e-9){clearRay();notice('临界光线渐近于光子球');return}
+  const r=Orbits.solve(b,0,null,null,null,.0025,(px,py)=>{
+    const xx=px*size,yy=-py*size;
+    if(!last||Math.hypot(last[0]-xx,last[1]-yy)>.6){
+      last=[xx,yy];pts.push(xx.toFixed(2)+','+yy.toFixed(2));
+    }
+  });
+  $('track').setAttribute('points',pts.join(' '));
+  $('horizon').setAttribute('r',2*size);
+  $('dest').textContent=r.caught?'反向光路止于视界':'反向光路通往远方';
+  $('impact').innerHTML=b.toFixed(4)+' r<sub>g</sub>';
+  $('minimum').innerHTML=r.closest.toFixed(3)+' r<sub>g</sub>';
+  $('caption').textContent='扫过 '+(r.angle/rad).toFixed(1)+'°。'+(r.caught?'仍可见前景发光物质。':'黑圆为事件视界。');
+  $('probe').classList.toggle('left',x>innerWidth*.5);
+  $('probe').classList.toggle('lower',y<innerHeight*.5 && innerWidth<670);
+  $('pin').style.left=x+'px';$('pin').style.top=y+'px';
+  $('probe').hidden=$('pin').hidden=false;
+}
+function playback(){
+  configureButton('play',paused?'play':'pause',paused?'播放':'暂停','空格');
+  $('play').disabled=$('rate').disabled=s.mode===2;
+  $('play').title=s.mode===2?'远方星空为静态光源':$('play').title;
+  $('spectra').querySelectorAll('button').forEach(b=>b.disabled=s.mode===2);
+}
+function pause(){
+  if(s.mode===2)return;
+  paused=!paused;playback();invalidate();
+}
+function setMode(mode){
+  if(mode===1 && s.mode!==1){
+    // Start close to superior conjunction so the lensed images are easy to find.
+    s.cloudEpoch=94+(s.az*rad+Math.PI-.77)/.04590479961791236-s.t;
+  }
+  s.mode=mode;
+  $('sourceText').textContent=hints[mode];
+  updateButtons('mode',mode);playback();invalidate();
+}
+function panel(show){
+  clearRay();
+  $('panel').hidden=!show;
+  $('tune').setAttribute('aria-expanded',String(show));
+  if(show)$('hint').classList.add('gone');
+}
+function toggleControls(){
+  panel(false);$('hint').classList.add('gone');
+  const off=document.body.classList.toggle('clean');
+  $('controls').inert=off;
+  if(off){cv.focus({preventScroll:true});notice('轻点画面或按 H 恢复界面',1700)}
+  else $('status').hidden=true;
+}
+function preset(which){
+  if(which===0)Object.assign(s,{elev:0,roll:0,tanHalf:.124});
+  if(which===1)Object.assign(s,{...defaults,az:s.az});
+  if(which===2)Object.assign(s,{elev:90,roll:0,tanHalf:.204});
+  invalidate();
+}
+function reset(){
+  Object.assign(s,defaults);invalidate();
+}
+function zoom(factor){
+  s.tanHalf=clamp(s.tanHalf*factor,.044,.46);
+  invalidate(true);
+}
+function rotate(dx,dy){
+  const a=s.roll*rad,unit=155/Math.max(320,Math.min(innerWidth,innerHeight));
+  s.az=(s.az+3600-unit*(Math.cos(a)*dx-Math.sin(a)*dy))%360;
+  s.elev=clamp(s.elev+unit*.68*(Math.sin(a)*dx+Math.cos(a)*dy),-90,90);
+  invalidate(true);
+}
+async function fullscreen(){
+  try{
+    if(document.fullscreenElement)await document.exitFullscreen();
+    else await document.documentElement.requestFullscreen();
+  }catch{notice('当前浏览器不支持页面全屏')}
+}
+function fit(limit,multiplier){
+  const ratio=Math.min(devicePixelRatio*multiplier,Math.sqrt(limit/innerWidth/innerHeight),
+    engine.maxSize/Math.max(innerWidth,innerHeight));
+  return [Math.max(2,Math.round(innerWidth*ratio)),Math.max(2,Math.round(innerHeight*ratio))];
+}
+function nextFrame(){return new Promise(resolve=>requestAnimationFrame(resolve));}
+async function savePNG(){
+  if(!engine||exporting)return;
+  exporting=true;$('photo').disabled=true;
+  const fixed={...s},ratio=Math.min(3840,engine.maxSize)/Math.max(innerWidth,innerHeight);
+  const w=Math.round(innerWidth*ratio),h=Math.round(innerHeight*ratio);
+  const count=engine.hdr?12:1;
+  engine.clear();
+  try{
+    for(let i=0;i<count;i++){
+      notice('正在曝光　'+(i+1)+' / '+count,0);await nextFrame();
+      engine.render(fixed,w,h,2.3,engine.hdr);
+    }
+    const png=await new Promise(resolve=>cv.toBlob(resolve,'image/png'));
+    if(!png||engine.gl.isContextLost())throw Error('图像导出失败');
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(png);
+    a.download='史瓦西黑洞-'+['吸积流与星空','轨道光团','星空','吸积流'][fixed.mode]+'-'+Date.now()+'.png';
+    a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000);
+    notice('已生成 '+w+' × '+h+' PNG');
+  }catch(e){notice(e.message||'图像导出失败')}
+  finally{
+    engine.clear();exporting=false;$('photo').disabled=false;prev=0;invalidate();
+  }
+}
+function bind(){
+  $('unpin').onclick=clearRay;
+  $('tune').onclick=()=>panel($('panel').hidden);
+  $('dismiss').onclick=()=>panel(false);
+  $('photo').onclick=savePNG;
+  $('full').onclick=fullscreen;
+  if(!document.fullscreenEnabled)$('full').hidden=true;
+  document.addEventListener('fullscreenchange',()=>{
+    configureButton('full',document.fullscreenElement?'exit':'full',document.fullscreenElement?'退出全屏':'全屏','F');invalidate()
+  });
+  $('info').onclick=()=>{panel(false);$('about').showModal();invalidate()};
+  $('about').addEventListener('click',e=>{
+    const b=$('about').getBoundingClientRect();
+    if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)$('about').close();
+  });
+  $('about').onclose=()=>{prev=0;invalidate()};
+  $('close').onclick=()=>$('about').close();
+  $('play').onclick=pause;$('reset').onclick=reset;$('hide').onclick=toggleControls;
+  $('ev').oninput=e=>{s.ev=BASE_EV+(+e.target.value);invalidate(true)};
+  $('roll').oninput=e=>{s.roll=+e.target.value;invalidate(true)};
+  $('rate').oninput=e=>{speed=2**(+e.target.value);invalidate()};
+  document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>setMode(+b.dataset.mode));
+  document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>preset(+b.dataset.view));
+  document.querySelectorAll('[data-spec]').forEach(b=>b.onclick=()=>{
+    s.spectrum=+b.dataset.spec;updateButtons('spec',s.spectrum);invalidate()
+  });
+  document.querySelectorAll('[data-quality]').forEach(b=>b.onclick=()=>{
+    quality=+b.dataset.quality;updateButtons('quality',quality);
+    $('qualityText').textContent=['动态调整分辨率，暂停后逐帧细化。','按屏幕像素渲染，最高约 830 万像素。','加密体积采样，适合暂停观察细节。'][quality];
+    invalidate()
+  });
+  const pts=new Map();
+  let tap=null;
+  function distance(){
+    const [a,b]=[...pts.values()];
+    return Math.max(1,Math.hypot(a.x-b.x,a.y-b.y));
+  }
+  cv.onpointerdown=e=>{
+    if(e.button!==0)return;
+    const wasOpen=!$('panel').hidden;
+    if(wasOpen)panel(false);
+    cv.setPointerCapture(e.pointerId);
+    pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    tap=pts.size===1&&!wasOpen?[e.clientX,e.clientY]:null;
+    $('hint').classList.add('gone');
+  };
+  cv.onpointermove=e=>{
+    const f=pts.get(e.pointerId);if(!f)return;
+    const dx=e.clientX-f.x,dy=e.clientY-f.y;
+    if(tap&&Math.hypot(e.clientX-tap[0],e.clientY-tap[1])>4)tap=null;
+    const d=pts.size===2?distance():0;
+    f.x=e.clientX;f.y=e.clientY;
+    if(d)zoom(d/distance());
+    else if(pts.size===1 && !tap)rotate(dx,dy);
+  };
+  cv.onpointerup=e=>{
+    if(pts.has(e.pointerId)&&tap){
+      if(document.body.classList.contains('clean'))toggleControls();
+      else inspectRay(e.clientX,e.clientY);
+    }
+    tap=null;pts.delete(e.pointerId);
+  };
+  cv.onlostpointercapture=cv.onpointercancel=e=>{pts.delete(e.pointerId);tap=null};
+  cv.addEventListener('wheel',e=>{
+    e.preventDefault();zoom(Math.exp(clamp(e.deltaY*(e.deltaMode===1?.04:.001),-.45,.45)));
+    $('hint').classList.add('gone');
+  },{passive:false});
+  cv.ondblclick=reset;
+  window.addEventListener('resize',()=>invalidate(true));
+  document.addEventListener('visibilitychange',()=>{prev=0;invalidate()});
+  document.addEventListener('keydown',e=>{
+    if(e.ctrlKey||e.metaKey||e.altKey||$('about').open||exporting)return;
+    if(e.target.matches('input')&&e.key.startsWith('Arrow'))return;
+    const key=e.key.toLowerCase();
+    if(e.repeat && !key.startsWith('arrow') && !['-','+','='].includes(key))return;
+    const actions={
+      ' ':pause,'r':reset,'f':fullscreen,'s':savePNG,'h':toggleControls,
+      'escape':()=>document.body.classList.contains('clean')?toggleControls():panel(false),
+      'arrowright':()=>{s.az=(s.az+3)%360;invalidate(true)},
+      'arrowleft':()=>{s.az=(s.az+357)%360;invalidate(true)},
+      'arrowup':()=>{s.elev=Math.min(90,s.elev+1);invalidate(true)},
+      'arrowdown':()=>{s.elev=Math.max(-90,s.elev-1);invalidate(true)},
+      '+':()=>zoom(.94),'=':()=>zoom(.94),'-':()=>zoom(1.064),
+      '1':()=>setMode(0),'2':()=>setMode(1),'3':()=>setMode(2),'4':()=>setMode(3)
+    };
+    if(Object.hasOwn(actions,key)){e.preventDefault();actions[key]()}
+  });
+  cv.addEventListener('webglcontextlost',e=>{
+    e.preventDefault();cancelAnimationFrame(loopStart);
+    notice('图形设备暂时不可用，正在等待恢复',0);
+  });
+  cv.addEventListener('webglcontextrestored',()=>{$('status').hidden=true;start()});
+  if(matchMedia('(pointer: coarse)').matches)$('hint').textContent='拖动环视　·　双指缩放　·　点按查看光路';
+  setMode(0);updateReadout();
+}
+function animate(now){
+  loopStart=requestAnimationFrame(animate);
+  if(exporting||document.hidden||$('about').open)return;
+  const moving=now-lastMove<145,staticScene=paused||s.mode===2;
+  let dt=prev?now-prev:16.7;prev=now;
+  if(!staticScene){
+    s.t+=Math.min(dt,120)*.001*speed*SPEED;
+    if(dt<125 && !moving && quality===0){
+      mean=.91*mean+.09*dt;
+      if(++frame%30===0){
+        if(mean>38)autoLimit=Math.max(480000,autoLimit*.79);
+        if(mean<23)autoLimit=Math.min(3250000,autoLimit*1.19);
+      }
+    }
+  }
+  const refine=staticScene&&!moving&&engine.hdr;
+  if(staticScene&&!dirty&&!moving&&(!refine||engine.frames>=16))return;
+  if(dirty)engine.clear();
+  dirty=false;
+  const cap=quality===0?(moving?Math.min(autoLimit,1110000):staticScene?5500000:autoLimit):8300000;
+  const [w,h]=fit(cap,quality===2?1.25:1);
+  const q=quality===2?2.5:refine?1.95:quality===1?1.35:moving?.8:1.12;
+  engine.render(s,w,h,q,refine);
+}
+function start(){
+  try{
+    engine=makeRenderer(cv,$('fields').textContent,$('camera').textContent);
+    const [w,h]=fit(1800000,1);
+    engine.render(s,w,h,1.12);
+    $('loader').hidden=true;document.body.dataset.ready='1';
+    if(!testing)loopStart=requestAnimationFrame(animate);
+    setTimeout(()=>$('hint').classList.add('gone'),5500);
+  }catch(e){fail(e)}
+}
+bind();requestAnimationFrame(()=>requestAnimationFrame(start));
+
+</script>
+</body>
+</html>

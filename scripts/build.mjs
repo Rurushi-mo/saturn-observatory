@@ -38,5 +38,7 @@ const license=fs.readFileSync(path.join(root,'LICENSE'),'utf8');
 html=html.replace('</head>','<meta name="description" content="土星观测站：可离线使用的交互式三维土星、星环、卫星与卡西尼探测器可视化。"></head>');
 html=html.replace('<details><summary>观测数据与镜头状态</summary>', '<p>独立的 AI 辅助开发可视化项目，未经 NASA/JPL 审核或背书。公开资料用于模型与数据参考，渲染结果属于本项目的演示重建。第三方署名与许可全文保留在本文件源代码及项目 THIRD_PARTY_NOTICES.md 中。</p><details><summary>观测数据与镜头状态</summary>');
 html=html.replace('</body>', '<!--\n'+(license+'\n\n'+notices).replaceAll('--','—')+'\n--></body>');
+fs.mkdirSync(path.join(root,'saturn'),{recursive:true});
+fs.writeFileSync(path.join(root,'saturn','index.html'),html);
 fs.writeFileSync(path.join(root,'index.html'),html);
 console.log('Built index.html:',Buffer.byteLength(html),'bytes');

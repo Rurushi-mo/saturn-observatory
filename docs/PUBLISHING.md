@@ -2,7 +2,7 @@
 
 仓库：https://github.com/Rurushi-mo/saturn-observatory
 
-在线体验：https://rurushi-mo.github.io/saturn-observatory/
+各作品的独立网址见 [天体观测站目录](../README.md)。每个作品使用单独的 `<目录>/index.html`，在同一 Pages 站点下发布。根目录继续提供原土星页面。
 
 项目所有者已确认公开发布及原创代码的 MIT 授权。以下保留首次发布与后续维护步骤。
 
@@ -16,7 +16,7 @@
 本项目含 .nojekyll，无需 Jekyll，也无需配置 GitHub Actions 或构建密钥。
 历史快照保留在 archive/，首次提交后可将真实的首个发布提交标记为 v3.0.0，切勿将旧快照冒充过去的 Git 提交。
 
-更新方法：修改 src/ → npm test → npm run build → npm run verify → 提交 src/ 与 index.html → 推送 main。
+更新土星时，修改 `src/`，依次运行 `npm test`、`npm run build`、`npm run verify`，同时提交源码、`index.html` 与 `saturn/index.html`。其他作品只需更新各自目录里的独立文件。
 仅修改源码、不重新生成 index.html 时，Pages 不会自动反映程序修改。
 
 GitHub 官方文档：

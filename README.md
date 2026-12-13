@@ -1,6 +1,23 @@
-# 土星观测站 · Saturn Observatory
+# 天体观测站 · Celestial Observatory
 
-[在线体验](https://rurushi-mo.github.io/saturn-observatory/) · [下载离线 HTML](https://github.com/Rurushi-mo/saturn-observatory/raw/refs/heads/main/index.html) · [历史版本](archive/README.md)
+用手机或电脑打开下方链接，直接进入对应的观测画面。也可以从各个目录下载单文件 `index.html` 在本地运行。浏览器需要支持 WebGL 2。
+
+| 在线观测 | 观测内容 | 网页目录 |
+| --- | --- | --- |
+| [土星](https://rurushi-mo.github.io/saturn-observatory/saturn/) | 星环、19 颗卫星与卡西尼探测器 | [saturn](saturn/) |
+| [史瓦西黑洞](https://rurushi-mo.github.io/saturn-observatory/black-hole/) | 旋转气体、引力透镜与光子轨迹 | [black-hole](black-hole/) |
+
+[原土星网址](https://rurushi-mo.github.io/saturn-observatory/)继续直达土星。分享时复制上表第一列的链接即可。
+
+## 史瓦西黑洞
+
+拖动环视，滚轮或双指缩放，点按画面查看光路。在“观测设置”中选择“轨道光团”，可以观察同一团物质的多个像。气体和星空按示例参数生成，光线在无自旋黑洞的时空中传播。
+
+## 土星观测站 · Saturn Observatory
+
+以下版本、开发和归档记录对应土星项目。
+
+[在线体验](https://rurushi-mo.github.io/saturn-observatory/saturn/) · [下载离线 HTML](https://github.com/Rurushi-mo/saturn-observatory/raw/refs/heads/main/index.html) · [历史版本](archive/README.md)
 
 基于 Three.js / WebGL 的交互式三维土星观测网页。围绕同一空间中的土星、星环、19 颗主要卫星与卡西尼探测器，平滑切换观测位置。
 
@@ -47,7 +64,7 @@ npm run preview
 ```
 
 本地预览默认地址为 http://127.0.0.1:8766/ 。`npm ci` 首次需要网络；之后使用现有依赖构建无需下载素材。
-`npm run build` 只生成根目录 index.html，不改动历史档案。已有网页可直接使用，不需要构建。
+`npm run build` 同步生成根目录和 `saturn/` 下的土星网页，保留其他天体和历史档案。已有网页可直接使用，不需要构建。
 镜头检查覆盖 900 组转换、障碍物避让、端点连续性、圆锥边界、米级目标接近与中途改选；另检查 19 颗卫星资源互异、冰粒区域覆盖、自由环绕、着色器兼容性，以及粒径、层厚、中心密度与长时差速分布。
 早期发布记录见 [3.1 检测报告](docs/VALIDATION-v3.1.md)，星环边界修正过程见 [3.1.1 检测报告](docs/VALIDATION-v3.1.1.md)。
 最新版本 **3.1.2** 合并星环边界与大气遮挡两次修正，检测及浏览器对照见 [3.1.2 检测报告](docs/VALIDATION-v3.1.2.md)。
@@ -57,7 +74,8 @@ npm run preview
 ## 文件结构
 
 ```text
-index.html                 最新离线网页 / Pages 入口
+index.html                 土星旧网址与离线入口
+saturn/index.html          土星独立网址，与根目录保持一致
 src/                       可编辑程序、导航算法、界面模板
 scripts/                   构建、完整性检查、本地预览
 tests/                     镜头回归检查
